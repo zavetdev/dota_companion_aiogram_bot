@@ -29,3 +29,15 @@ class MatchAnalyzer:
         for match in self.matches:
             total_duration += match.duration
         return total_duration / len(self.matches)
+
+    def filter_by_hero(self, hero: str) -> list[Match]:
+        return [match for match in self.matches if match.hero == hero]
+
+    def filter_by_win(self, win: bool) -> list[Match]:
+        return [match for match in self.matches if match.win == win]
+
+    def sort_by_kda(self, reverse: bool = True) -> list[Match]:
+        return sorted(self.matches, key=lambda match: match.get_kda(), reverse=reverse)
+
+    def sort_by_duration(self, reverse: bool = True) -> list[Match]:
+        return sorted(self.matches, key=lambda match: match.duration, reverse=reverse)
