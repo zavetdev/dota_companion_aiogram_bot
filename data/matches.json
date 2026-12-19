@@ -1,0 +1,42 @@
+[
+    {
+        "hero": "Pudge",
+        "kills": 8,
+        "deaths": 5,
+        "assists": 2,
+        "win": true,
+        "duration": 2400
+    },
+    {
+        "hero": "Invoker",
+        "kills": 15,
+        "deaths": 3,
+        "assists": 9,
+        "win": false,
+        "duration": 3200
+    },
+    {
+        "hero": "Lina",
+        "kills": 10,
+        "deaths": 4,
+        "assists": 6,
+        "win": true,
+        "duration": 2800
+    },
+    {
+        "hero": "Earthshaker",
+        "kills": 12,
+        "deaths": 0,
+        "assists": 4,
+        "win": true,
+        "duration": 3600
+    },
+    {
+        "hero": "Ember Spirit",
+        "kills": 10,
+        "deaths": 2,
+        "assists": 8,
+        "win": false,
+        "duration": 2400
+    }
+]
