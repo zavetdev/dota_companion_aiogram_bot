@@ -1,0 +1,23 @@
+
+import httpx
+
+
+class OpenDotaClient:
+    def __init__(self):
+        self.base_url = "https://api.opendota.com/api"
+
+    async def _get(self, endpoint: str) -> list[dict]:
+        url = f"{self.base_url}{endpoint}"
+
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url)
+            response.raise_for_status()
+            return response.json()
+
+
+    async def get_recent_matches(self, account_id: int) -> list[dict]:
+        return await self._get(f"/players/{account_id}/recentMatches")
+
+
+    async def get_heroes(self) -> list[dict]:
+        return await self._get("/heroes")
