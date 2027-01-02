@@ -8,11 +8,18 @@ class OpenDotaClient:
 
     async def _get(self, endpoint: str) -> list[dict]:
         url = f"{self.base_url}{endpoint}"
+        try:
+            async with httpx.AsyncClient() as client:
+                response = await client.get(url)
+                response.raise_for_status()
+                return response.json()
+        except httpx.HTTPStatusError as error:
+            print(f"HTTP Error: {error.response.status_code}")
+            return []
+        except httpx.RequestError:
+            print("Request Error")
+            return []
 
-        async with httpx.AsyncClient() as client:
-            response = await client.get(url)
-            response.raise_for_status()
-            return response.json()
 
 
     async def get_recent_matches(self, account_id: int) -> list[dict]:
