@@ -53,13 +53,7 @@ def show_matches(matches: list[Match]) -> None:
             f"KDA: {match.get_kda():>5.2f} | {result:<4} | {minutes:02}:{seconds:02}"
         )
 
-
-def main() -> None:
-    player = Player("draxc")
-    data_path = Path(__file__).resolve().parents[1] / "data" / "matches.json"
-    for match in load_matches(str(data_path)):
-        player.add_match(match)
-
+def run_menu(player: Player) -> None:
     analyzer = MatchAnalyzer(player.matches)
     heroes = {match.hero.casefold(): match.hero for match in player.matches}
 
@@ -96,6 +90,17 @@ def main() -> None:
                 break
             case _:
                 print("Invalid choice. Enter a number from 0 to 6.")
+
+def main() -> None:
+    player = Player("draxc")
+    data_path = Path(__file__).resolve().parents[1] / "data" / "matches.json"
+    for match in load_matches(str(data_path)):
+        player.add_match(match)
+    run_menu(player)
+
+
+
+
 
 
 if __name__ == "__main__":
